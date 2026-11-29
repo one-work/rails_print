@@ -1,6 +1,7 @@
 module Print
   class Admin::TemplatesController < Panel::TemplatesController
     include Roled::Controller::Admin
+    include Org::Controller::Admin
 
     def index
       @templates_owned = Template.where(default_params).order(id: :desc).page(params[:page])
