@@ -34,9 +34,15 @@ module Print
       method = pr.method(kind)
       if [0, -1].include? method.arity
         method.call
-      else
+      elsif method.arity == 1
         method.call(_value)
+      else
+        method.call(_value, **options)
       end
+    end
+
+    def options
+      { align: align }
     end
 
   end
