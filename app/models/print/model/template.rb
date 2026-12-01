@@ -10,7 +10,7 @@ module Print
 
       has_many :template_items
 
-      has_one ->{ order(id: :desc) }, :template_task
+      has_one :template_task, ->{ order(id: :desc) }
       has_many :template_tasks
     end
 

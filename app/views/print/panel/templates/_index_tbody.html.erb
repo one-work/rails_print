@@ -6,3 +6,8 @@
   <span class="tag is-danger">平台模板</span>
 <% end %>
 </td>
+<td>
+<% if model.template_task %>
+  <time data-controller="time"><%= model.template_task.created_at.to_fs(:iso8601) %></time>
+<% end %>
+</td>
