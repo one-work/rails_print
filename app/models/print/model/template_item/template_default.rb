@@ -3,6 +3,8 @@ module Print
     extend ActiveSupport::Concern
 
     included do
+      attribute :expr, :string
+
       enum :kind, {
         break_line: 'break_line',
         text: 'text',
@@ -10,10 +12,7 @@ module Print
         text_high: 'text_high',
         text_wide: 'text_wide',
         qrcode: 'qrcode',
-        dash: 'dash',
-        date: 'date',
-        time: 'time',
-        datetime: 'datetime'
+        dash: 'dash'
       }
 
       enum :align, {
@@ -21,6 +20,12 @@ module Print
         center: 'center',
         right: 'right'
       }, default: 'left'
+
+      enum :expr, {
+        date: 'date',
+        time: 'time',
+        datetime: 'datetime'
+      }
     end
 
     def value_pr(pr)
@@ -45,7 +50,7 @@ module Print
 
     def value
       now = Time.current
-      case kind
+      case expr
       when 'datetime'
         now.to_fs(:cn)
       when 'date'
