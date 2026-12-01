@@ -8,7 +8,8 @@ module Print
     private
     def template_params
       params.fetch(:template, {}).permit(
-        :name
+        :name,
+        :global
       )
     end
 

@@ -5,7 +5,7 @@ module Print
 
     def index
       @templates_owned = Template.where(default_params).order(id: :desc).page(params[:page])
-      @templates = Template.where(organ_id: nil).order(id: :desc).page(params[:page])
+      @templates = Template.global.order(id: :desc).page(params[:page])
     end
 
     private

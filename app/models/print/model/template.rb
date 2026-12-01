@@ -5,6 +5,7 @@ module Print
     included do
       attribute :name, :string
       attribute :spec, :string
+      attribute :global, :boolean
 
       belongs_to :organ, class_name: 'Org::Organ', optional: true
 
@@ -12,6 +13,8 @@ module Print
 
       has_one :template_task, ->{ order(id: :desc) }
       has_many :template_tasks
+
+      scope :global, ->{ where(global: true) }
     end
 
     def code_kinds

@@ -7,6 +7,11 @@
 <% end %>
 </td>
 <td>
+  <%= form_with theme: 'switch', model: model, url: { action: 'update', id: model.id }, data: { controller: 'input' } do |f| %>
+    <%= f.checkbox :global, data: { action: 'input#submit' }, id: nil %>
+  <% end %>
+</td>
+<td>
 <% if model.template_task %>
   <time data-controller="time"><%= model.template_task.created_at.to_fs(:iso8601) %></time>
 <% end %>
