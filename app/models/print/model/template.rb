@@ -9,6 +9,8 @@ module Print
       belongs_to :organ, class_name: 'Org::Organ', optional: true
 
       has_many :template_items
+
+      has_one ->{ order(id: :desc) }, :template_task
       has_many :template_tasks
     end
 
@@ -18,6 +20,10 @@ module Print
 
     def code_names
       template_items.load.pluck(:code, :name).to_h
+    end
+
+    def display_name
+      name.presence || '未命名'
     end
 
   end

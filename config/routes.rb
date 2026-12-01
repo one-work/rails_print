@@ -79,6 +79,7 @@ Rails.app.routes.draw do
         resources :template_lines
         resources :template_tables
         resources :template_defaults
+        resources :template_tasks
       end
       resources :tasks, only: [] do
         collection do
