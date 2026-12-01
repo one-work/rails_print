@@ -7,6 +7,7 @@ module Print
       attribute :name, :string
       attribute :code, :string
       attribute :position, :integer
+      attribute :align, :string
 
       belongs_to :template
 
