@@ -1,4 +1,4 @@
-<td><%= link_to model.name, { controller: 'template_items', template_id: model.id } %></td>
+<td><%= link_to model.display_name, { controller: 'template_items', template_id: model.id } %></td>
 <td>
 <% if model.organ %>
   <span><%= model.organ.name %></span>
