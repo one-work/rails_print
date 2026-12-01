@@ -8,12 +8,15 @@ module Print
       enum :kind, {
         text: 'text',
         text_big: 'text_big',
-        text_center: 'text_center',
-        text_big_center: 'text_big_center',
         qrcode: 'qrcode',
-        qrcode_center: 'qrcode_center',
         dash: 'dash'
       }
+
+      enum :align, {
+        left: 'left',
+        center: 'center',
+        right: 'right'
+      }, default: 'left'
 
       validates :code, uniqueness: { scope: :template_id }
     end

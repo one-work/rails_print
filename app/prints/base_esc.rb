@@ -1,5 +1,11 @@
 # 此模块专为页模式设计，暂不考虑标准模式
 class BaseEsc
+  ALIGN = {
+    'left' => [0x1b, 0x61, 0x00],  # 左对齐
+    'center' => [0x1b, 0x61, 0x01],  # 居中对齐
+    'right' => [0x1b, 0x61, 0x02]  # 右对齐
+  }.freeze
+
   CLEAR = [0x1b, 0x40]  # 清除模式
   CTL_LF = [0x0d, 0x0a]  # 换行
   CTL_END = [0x1b, 0x4a, 0x50]  # 走纸并换行
@@ -16,12 +22,12 @@ class BaseEsc
   TXT_NORMAL = [0x1d, 0x21, 0x00]        # Normal text
   TXT_BIG = [0x1d, 0x21, 0x11]
   TXT_HIGH = [0x1d, 0x21, 0x01]
-  TXT_PAD = [0x1b, 0x33, 0x40]
+  TXT_PAD = [0x1b, 0x33, 0x40]  # 设置行间距
   TXT_UNDERL_OFF = [ 0x1b, 0x2d, 0x00 ]        # Underline font OFF
   TXT_BOLD_OFF = [ 0x1b, 0x45, 0x00 ]        # Bold font OFF
-  TXT_ALIGN_LT = [0x1b, 0x61, 0x00]  # 左对齐
-  TXT_ALIGN_CENTER = [0x1b, 0x61, 0x01]  # 居中对齐
-  TXT_ALIGN_RT = [0x1b, 0x61, 0x02] # 右对齐
+  TXT_ALIGN_LT =
+  TXT_ALIGN_CENTER =
+  TXT_ALIGN_RT =
   TXT_COLOR_BLACK = [ 0x1b, 0x72, 0x00 ]        # Default Color
   TXT_COLOR_RED = [ 0x1b, 0x72, 0x01 ]        # Alternative Color (Usually Red)
 
@@ -73,17 +79,21 @@ class BaseEsc
     @data.pack('C*')
   end
 
-  def text(data)
+  def text(data, align: '')
     data_push *CLEAR
     data_push *data.encode('gb18030').bytes
     data_push *CTL_LF
   end
 
-  def double_height(data)
+  def text_high(data)
     data_push *CLEAR
     data_push *TXT_HIGH
     data_push *data.bytes
     data_push *CTL_LF
+  end
+
+  def text_wide(data)
+
   end
 
   def text_big(data)
@@ -150,7 +160,9 @@ class BaseEsc
     data_push *TXT_COLOR_BLACK, *data.bytes, *TXT_COLOR_RED
   end
 
-  def qrcode(data, y: nil)
+  def qrcode(data, y: nil, align: 'left')
+    data_push *CLEAR
+    data_push *ALIGN[align]
     bytes = data.bytes
     #qr_type = [0x1d, 0x28, 0x6b, 0x03, 0x00, 0x31, 0x41, 0x03] # 模块类型
     qr_size = [0x1d, 0x28, 0x6b, 0x03, 0x00, 0x31, 0x43, 0x06] # 二维码模块大小
@@ -161,17 +173,10 @@ class BaseEsc
     data_push *qr_size, *qr_err, *qr_data, *bytes, *qr_run
     data_push *(CTL_LF * 2)
   end
-
-  def qrcode_center(data, y: nil)
-    data_push *CLEAR
-    data_push *TXT_ALIGN_CENTER
-    qrcode(data, y: y)
-  end
   
   def qrcode_right(data, y: nil)
     data_push *CLEAR
     data_push *TXT_ALIGN_RT
-    qrcode(data, y: y)
   end
 
   # 0 不显示数据，只显示条码

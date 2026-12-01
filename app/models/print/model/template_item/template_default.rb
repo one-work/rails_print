@@ -6,15 +6,19 @@ module Print
       enum :kind, {
         break_line: 'break_line',
         text: 'text',
-        text_center: 'text_center',
-        text_big_center: 'text_big_center',
+        text_big: 'text_big',
         qrcode: 'qrcode',
-        qrcode_center: 'qrcode_center',
         dash: 'dash',
         date: 'date',
         time: 'time',
         datetime: 'datetime'
       }
+
+      enum :align, {
+        left: 'left',
+        center: 'center',
+        right: 'right'
+      }, default: 'left'
     end
 
     def value_pr(pr)

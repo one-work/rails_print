@@ -159,7 +159,7 @@ module Print
         pr.text_big_center text
         pr.text_center Time.current.to_fs(:human)
         pr.break_line
-        pr.qrcode_center dev_imei
+        pr.qrcode dev_imei, align: 'center'
       end
       task
     end
@@ -208,7 +208,7 @@ module Print
         task.set_esc! { |pr| pr.text_center text }
       when 'qrcode'
         task.note = '二维码测试'
-        task.set_esc! { |pr| pr.qrcode_center dev_imei }
+        task.set_esc! { |pr| pr.qrcode dev_imei, align: 'center' }
       when 'bar'
         task.note = '条码测试'
         task.set_esc! { |pr| pr.barcode dev_imei }
