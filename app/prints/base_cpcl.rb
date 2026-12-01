@@ -85,11 +85,6 @@ class BaseCpcl
     @texts << 'SETMAG 0 0'
   end
 
-  def text_center(data, font: 8, size: 0, x: 0, y: 36, line_add: true)
-    @texts << "T #{font} #{size} #{x} #{@current_y} #{data}"
-    @current_y += y if line_add
-  end
-
   def text_big_center(data, font: 8, size: 0, x: 0, y: 36, line_add: true)
     @texts << '! U1 SETBOLD 2'
     @texts << 'SETMAG 2 2'

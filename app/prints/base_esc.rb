@@ -79,8 +79,9 @@ class BaseEsc
     @data.pack('C*')
   end
 
-  def text(data, align: '')
+  def text(data, align: 'left')
     data_push *CLEAR
+    data_push *ALIGN[align]
     data_push *data.encode('gb18030').bytes
     data_push *CTL_LF
   end
@@ -96,25 +97,11 @@ class BaseEsc
 
   end
 
-  def text_big(data)
+  def text_big(data, align: 'left')
     data_push *CLEAR
     data_push *TXT_PAD
     data_push *TXT_BIG
-    data_push *data.encode('gb18030').bytes
-    data_push *CTL_LF
-  end
-
-  def text_center(data)
-    data_push *CLEAR
-    data_push *TXT_ALIGN_CENTER
-    data_push *data.encode('gb18030').bytes
-    data_push *CTL_LF
-  end
-
-  def text_big_center(data)
-    data_push *CLEAR
-    data_push *TXT_BIG
-    data_push *TXT_ALIGN_CENTER
+    data_push *ALIGN[align]
     data_push *data.encode('gb18030').bytes
     data_push *CTL_LF
   end
