@@ -23,7 +23,9 @@ module Print
 
       enum :expr, {
         date: 'date',
+        cn_date: 'cn_date',
         time: 'time',
+        cn_time: 'cn_time',
         datetime: 'datetime'
       }
     end
@@ -50,10 +52,8 @@ module Print
       case expr
       when 'datetime'
         now.to_fs(:cn)
-      when 'date'
-        now.to_fs(:cn_date)
-      when 'time'
-        now.to_fs(:cn_time)
+      when 'date', 'time', 'cn_date', 'cn_time'
+        now.to_fs(expr.to_sym)
       else
         code
       end
