@@ -173,11 +173,6 @@ class BaseEsc
     data_push *qr_size, *qr_err, *qr_data, *bytes, *qr_run
     data_push *(CTL_LF * 2)
   end
-  
-  def qrcode_right(data, y: nil)
-    data_push *CLEAR
-    data_push *TXT_ALIGN_RT
-  end
 
   # 0 不显示数据，只显示条码
   # 1 数据在条码上方显示

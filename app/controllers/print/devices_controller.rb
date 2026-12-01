@@ -17,7 +17,7 @@ module Print
     def test
       cpcl = BaseCpcl.new
       cpcl.text '打印机测试'
-      cpcl.qrcode_right('dayinjiceshi', y: 20)
+      cpcl.qrcode('dayinjiceshi', y: 20, align: 'right')
 
       render json: cpcl.render.bytes
     end
