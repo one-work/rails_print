@@ -32,7 +32,7 @@ module Print
 
     def value_pr(pr)
       method = pr.method(kind)
-      _value = "#{name}：#{value}"
+      _value = [name.presence, value].compact.join('：')
 
       if [0, -1].include? method.arity
         method.call
