@@ -1,5 +1,6 @@
 <div
   data-controller="print-pos"
+  data-button-id="wifi_button"
   class="p-3"
 >
   <div data-bridge-bluetooth-target="list" class="p-0 mb-3"></div>
@@ -17,6 +18,6 @@
         <input name="password" type="text" placeholder="Password" class="input">
       </div>
     </div>
-    <button data-action="click->bridge-bluetooth#setWifi" class="button is-fullwidth">设置 WiFi</button>
+    <button id="wifi_button" data-action="click->bridge-bluetooth#setWifi" class="button is-fullwidth is-primary">设置 WiFi</button>
   </div>
 </div>
