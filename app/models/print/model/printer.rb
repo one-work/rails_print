@@ -156,8 +156,8 @@ module Print
     def set_deferred_task(text)
       task = deferred_tasks.build(note: text)
       task.set_esc do |pr|
-        pr.text_big_center text
-        pr.text_center Time.current.to_fs(:human)
+        pr.text_big text, align: 'center'
+        pr.text Time.current.to_fs(:human), align: 'center'
         pr.break_line
         pr.qrcode dev_imei, align: 'center'
       end

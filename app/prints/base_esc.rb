@@ -25,9 +25,6 @@ class BaseEsc
   TXT_PAD = [0x1b, 0x33, 0x40]  # 设置行间距
   TXT_UNDERL_OFF = [ 0x1b, 0x2d, 0x00 ]        # Underline font OFF
   TXT_BOLD_OFF = [ 0x1b, 0x45, 0x00 ]        # Bold font OFF
-  TXT_ALIGN_LT =
-  TXT_ALIGN_CENTER =
-  TXT_ALIGN_RT =
   TXT_COLOR_BLACK = [ 0x1b, 0x72, 0x00 ]        # Default Color
   TXT_COLOR_RED = [ 0x1b, 0x72, 0x01 ]        # Alternative Color (Usually Red)
 
@@ -86,15 +83,20 @@ class BaseEsc
     data_push *CTL_LF
   end
 
-  def text_high(data)
+  def text_high(data, align: 'left')
     data_push *CLEAR
     data_push *TXT_HIGH
+    data_push *ALIGN[align]
     data_push *data.bytes
     data_push *CTL_LF
   end
 
-  def text_wide(data)
-
+  def text_wide(data, align: 'left')
+    data_push *CLEAR
+    data_push *TXT_WIDE
+    data_push *ALIGN[align]
+    data_push *data.bytes
+    data_push *CTL_LF
   end
 
   def text_big(data, align: 'left')
@@ -120,18 +122,6 @@ class BaseEsc
 
   def bold(data)
     data_push 0x1b, 0x45, 0x01, *data.bytes, TXT_BOLD_OFF
-  end
-
-  def left(data = '')
-    data_push *TXT_ALIGN_LT, data.bytes, *TXT_ALIGN_LT
-  end
-
-  def right(data = '')
-    data_push *TXT_ALIGN_RT, *data.bytes, *TXT_ALIGN_LT
-  end
-
-  def center(data = '')
-    data_push *TXT_ALIGN_CENTER, *data.bytes, *TXT_ALIGN_LT
   end
 
   # Inverted color text
