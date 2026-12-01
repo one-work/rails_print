@@ -1,3 +1,4 @@
 <%= f.select :kind, options_for_select(Print::TemplateDefault.options_i18n(:kind), @template_default.kind) %>
+<%= f.select :align, options_for_select(Print::TemplateLine.options_i18n(:align), @template_line.align) %>
 <%= f.text_field :name, required: true, autofocus: true %>
 <%= f.text_field :code %>
