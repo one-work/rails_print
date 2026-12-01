@@ -29,18 +29,15 @@ module Print
     end
 
     def value_pr(pr)
-      case kind
-      when 'time', 'date', 'datetime'
-        pr.text "#{name}：#{value}"
+      method = pr.method(kind)
+      _value = "#{name}：#{value}"
+
+      if [0, -1].include? method.arity
+        method.call
+      elsif method.arity == 1
+        method.call(_value)
       else
-        method = pr.method(kind)
-        if [0, -1].include? method.arity
-          method.call
-        elsif method.arity == 1
-          method.call(name)
-        else
-          method.call(name, **options)
-        end
+        method.call(_value, **options)
       end
     end
 
