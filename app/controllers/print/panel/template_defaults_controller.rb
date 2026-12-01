@@ -17,7 +17,7 @@ module Print
     end
 
     def template_default_params
-      params.expect(template_default: [:name, :code, :kind, :align])
+      params.expect(template_default: [:name, :code, :kind, :align, :expr])
     end
 
   end
