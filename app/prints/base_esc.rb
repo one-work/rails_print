@@ -20,8 +20,9 @@ class BaseEsc
 
   # Text formating
   TXT_NORMAL = [0x1d, 0x21, 0x00]        # Normal text
-  TXT_BIG = [0x1d, 0x21, 0x11]
-  TXT_HIGH = [0x1d, 0x21, 0x01]
+  TXT_BIG = [0x1d, 0x21, 0x11]  # 2倍
+  TXT_HIGH = [0x1d, 0x21, 0x01]  # 倍高
+  TXT_WIDE = [0x1d, 0x21, 0x10]  # 倍宽
   TXT_PAD = [0x1b, 0x33, 0x40]  # 设置行间距
   TXT_UNDERL_OFF = [ 0x1b, 0x2d, 0x00 ]        # Underline font OFF
   TXT_BOLD_OFF = [ 0x1b, 0x45, 0x00 ]        # Bold font OFF
@@ -106,10 +107,6 @@ class BaseEsc
     data_push *ALIGN[align]
     data_push *data.encode('gb18030').bytes
     data_push *CTL_LF
-  end
-
-  def double_width(data)
-    data_push 0x1d, 0x21, 0x10, *data.bytes, *TXT_NORMAL
   end
 
   def underline(data)

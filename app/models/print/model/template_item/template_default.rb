@@ -7,6 +7,8 @@ module Print
         break_line: 'break_line',
         text: 'text',
         text_big: 'text_big',
+        text_high: 'text_high',
+        text_wide: 'text_wide',
         qrcode: 'qrcode',
         dash: 'dash',
         date: 'date',

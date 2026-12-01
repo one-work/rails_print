@@ -8,6 +8,8 @@ module Print
       enum :kind, {
         text: 'text',
         text_big: 'text_big',
+        text_high: 'text_high',
+        text_wide: 'text_wide',
         qrcode: 'qrcode',
         dash: 'dash'
       }
