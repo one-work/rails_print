@@ -10,7 +10,7 @@
         <%= svg_tag 'square-check' %>
         <span>筛选</span>
       </button>
-      <button data-action="click->bridge-bluetooth#search" class="button is-info">
+      <button data-bridge-bluetooth-target="search" data-action="click->bridge-bluetooth#search" class="button is-info">
         <%= svg_tag 'chevrons-down' %>
         <span>搜索设备</span>
       </button>
@@ -23,11 +23,19 @@
         <%= svg_tag 'print', class: 'icon is-medium text-primary' %>
         <span class="size-7 mt-1">打印自测</span>
       </button>
-      <button data-action="click->bridge-bluetooth#printData" data-content="1f,2d,35,04,00,05,c8,00" class="cell has-column-centered">
+      <button
+        data-action="click->bridge-bluetooth#printData"
+        data-content="1f,2d,35,04,00,05,c8,00"
+        class="cell has-column-centered"
+      >
         <%= svg_tag 'forward-fast', class: 'icon is-medium text-primary' %>
         <span class="size-7 mt-1">设置步进</span>
       </button>
-      <button data-action="click->bridge-bluetooth#printData" data-content="1f,2d,35,04,01,05,c8,00" class="cell has-column-centered">
+      <button
+        data-action="click->bridge-bluetooth#printData"
+        data-content="1f,2d,35,04,01,05,c8,00"
+        class="cell has-column-centered"
+      >
         <%= svg_tag 'forward-step', class: 'icon is-medium text-primary' %>
         <span class="size-7 mt-1">取消步进</span>
       </button>
