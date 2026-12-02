@@ -1,7 +1,8 @@
 <%= render 'bluetooth_bar' %>
 
-<div data-controller="print-pos" data-button-id="bluetooth_button">
-  <div id="bluetooth_button" data-bridge-bluetooth-target="button" class="box p-0 mb-3 overflow-auto"></div>
+<div data-controller="print-pos">
+  <%= link_to({ action: 'menus' }, data: { bridge_bluetooth_target: 'button' }, class: 'box p-0 mb-3 overflow-auto') do %>
+  <% end %>
   <div class="box">
     <div class="field">
       <label class="label">蓝牙名称</label>

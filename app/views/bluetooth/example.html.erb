@@ -1,7 +1,8 @@
 <%= render 'bluetooth_bar' %>
 
-<div data-controller="print-pos" data-button-id="bluetooth_button">
-  <div id="bluetooth_button" data-bridge-bluetooth-target="button" class="box p-0 mb-3 overflow-auto"></div>
+<div data-controller="print-pos">
+  <%= link_to({ action: 'menus' }, data: { bridge_bluetooth_target: 'button' }, class: 'box p-0 mb-3 overflow-auto') do %>
+  <% end %>
   <div class="fixed-grid has-3-cols as-boxed p-3">
     <div class="grid">
       <button data-action="click->print-pos#printInner" class="cell has-column-centered">
