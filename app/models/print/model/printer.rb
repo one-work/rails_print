@@ -251,7 +251,7 @@ module Print
 
     def show_url
       Rails.app.routes.url_for(
-        controller: 'print/printers',
+        controller: 'print/mqtt_printers',
         action: 'show',
         id: id
       )
