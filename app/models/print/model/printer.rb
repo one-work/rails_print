@@ -160,11 +160,8 @@ module Print
         pr.text Time.current.to_fs(:human), align: 'center'
         pr.break_line
         pr.dash
-        pr.qrcode dev_imei, align: 'center'
+        pr.qrcode 'https://wxmpurl.cn/WiYxYcBGbAt', align: 'center'
         pr.text '扫码打开小程序', align: 'center'
-        pr.dash
-        pr.qrcode dev_imei, align: 'center'
-        pr.text '扫码绑定', align: 'center'
       end
       task
     end
