@@ -160,6 +160,10 @@ module Print
         pr.text Time.current.to_fs(:human), align: 'center'
         pr.break_line
         pr.qrcode dev_imei, align: 'center'
+        pr.text '扫码绑定', align: 'center'
+        pr.dash
+        pr.qrcode webhook_url, align: 'center'
+        pr.text '云打印地址', align: 'center'
       end
       task
     end
