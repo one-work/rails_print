@@ -68,6 +68,8 @@ module Print
         set_deferred_task('密码重置成功!')
         set_deferred_test
       elsif except_at.present? # 异常记录（缺纸））存在，不需要欢迎信息！
+      elsif dev_imei.start_with? 'imsi_'
+        set_welcome_task('欢迎使用打印机!')
       else
         set_deferred_task('欢迎使用打印机!')
       end

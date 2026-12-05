@@ -169,6 +169,19 @@ module Print
       task
     end
 
+    def set_welcome_task(text)
+      task = deferred_tasks.build(note: text)
+      task.set_esc do |pr|
+        pr.text_big text, align: 'center'
+        pr.text Time.current.to_fs(:human), align: 'center'
+        pr.break_line
+        pr.dash
+        pr.qrcode show_url, align: 'center'
+        pr.text '扫码绑定', align: 'center'
+      end
+      task
+    end
+
     def set_deferred_task!(text)
       task = set_deferred_task(text)
       task.save
@@ -233,6 +246,14 @@ module Print
         controller: 'print/api/tasks',
         action: action,
         printer_id: id
+      )
+    end
+
+    def show_url
+      Rails.app.routes.url_for(
+        controller: 'print/printers',
+        action: 'show',
+        id: id
       )
     end
 

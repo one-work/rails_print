@@ -18,8 +18,8 @@ Rails.app.routes.draw do
       post :offline
       post :acl
     end
-    resources :devices do
-      collection do
+    resources :mqtt_printers, only: [:show] do
+      member do
         get :test
         post :err
       end
