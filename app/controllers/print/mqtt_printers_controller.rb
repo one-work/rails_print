@@ -1,5 +1,6 @@
 module Print
   class MqttPrintersController < BaseController
+    before_action :set_mqtt_printer, only: [:show]
 
     def show
     end
