@@ -159,6 +159,7 @@ module Print
         pr.text_big text, align: 'center'
         pr.text Time.current.to_fs(:human), align: 'center'
         pr.break_line
+        pr.dash
         pr.qrcode dev_imei, align: 'center'
         pr.text '扫码绑定', align: 'center'
         pr.dash
