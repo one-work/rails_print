@@ -161,10 +161,10 @@ module Print
         pr.break_line
         pr.dash
         pr.qrcode dev_imei, align: 'center'
-        pr.text '扫码绑定', align: 'center'
+        pr.text '扫码打开小程序', align: 'center'
         pr.dash
-        pr.qrcode webhook_url, align: 'center'
-        pr.text '云打印地址', align: 'center'
+        pr.qrcode dev_imei, align: 'center'
+        pr.text '扫码绑定', align: 'center'
       end
       task
     end
@@ -177,7 +177,7 @@ module Print
         pr.break_line
         pr.dash
         pr.qrcode show_url, align: 'center'
-        pr.text '扫码绑定', align: 'center'
+        pr.text '扫码了解详情', align: 'center'
       end
       task
     end
