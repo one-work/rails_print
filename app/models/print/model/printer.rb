@@ -160,7 +160,7 @@ module Print
         pr.text Time.current.to_fs(:human), align: 'center'
         pr.break_line
         pr.dash
-        pr.qrcode 'https://wxmpurl.cn/WiYxYcBGbAt', align: 'center'
+        pr.qrcode 'https://mp.weixin.qq.com/a/~~zXITJEQ23vc~jn5axJtbFCpPYLjxo7Ymug~~', align: 'center'
         pr.text '扫码打开小程序', align: 'center'
       end
       task
