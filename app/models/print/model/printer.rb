@@ -223,7 +223,7 @@ module Print
       case type
       when 'text'
         task.note = '文字测试'
-        task.set_esc! { |pr| pr.text_center text }
+        task.set_esc! { |pr| pr.text text, align: 'center' }
       when 'qrcode'
         task.note = '二维码测试'
         task.set_esc! { |pr| pr.qrcode dev_imei, align: 'center' }
