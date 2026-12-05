@@ -20,8 +20,7 @@ Rails.app.routes.draw do
     end
     resources :mqtt_printers, only: [:show] do
       member do
-        get :test
-        post :err
+        post :test_print
       end
     end
 
