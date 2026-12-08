@@ -62,6 +62,7 @@ module Print
       params.fetch(:bluetooth_printer, {}).permit(
         :name,
         :dev_type,
+        :encoding,
         printer_aims_attributes: [:aim, :organ_id, :id, :_destroy]
       )
     end
