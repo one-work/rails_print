@@ -34,7 +34,8 @@ class BaseEsc
   BARCODE_FONT_B = [ 0x1d, 0x66, 0x01 ]         # Font type B for HRI barcode chars
 
   attr_reader :data
-  def initialize
+  def initialize(encoding: 'gb18030')
+    @encoding = encoding
     @data = []
     data_push *CLEAR  # 初始化打印机：清除打印缓存，各参数恢复默认值
     #set_pad
@@ -80,7 +81,7 @@ class BaseEsc
   def text(data, align: 'left')
     data_push *CLEAR
     data_push *ALIGN[align]
-    data_push *data.encode('gb18030').bytes
+    data_push *data.encode(@encoding).bytes
     data_push *CTL_LF
   end
 
@@ -88,7 +89,7 @@ class BaseEsc
     data_push *CLEAR
     data_push *TXT_HIGH
     data_push *ALIGN[align]
-    data_push *data.encode('utf-8').bytes
+    data_push *data.encode(@encoding).bytes
     data_push *CTL_LF
   end
 
@@ -96,7 +97,7 @@ class BaseEsc
     data_push *CLEAR
     data_push *TXT_WIDE
     data_push *ALIGN[align]
-    data_push *data.encode('gb18030').bytes
+    data_push *data.encode(@encoding).bytes
     data_push *CTL_LF
   end
 
@@ -105,7 +106,7 @@ class BaseEsc
     data_push *TXT_PAD
     data_push *TXT_BIG
     data_push *ALIGN[align]
-    data_push *data.encode('gb18030').bytes
+    data_push *data.encode(@encoding).bytes
     data_push *CTL_LF
   end
 
@@ -227,7 +228,7 @@ class BaseEsc
     row_count = [split_cols.map(&:size).max || 1, 1].max
     Array.new(row_count) do |i|
       row = split_cols.map { |parts| parts[i] || '' }
-      row.flat_map { |cell| cell.encode('gb18030').bytes + [0x09] } + [0x0d]
+      row.flat_map { |cell| cell.encode(@encoding).bytes + [0x09] } + [0x0d]
     end
   end
 

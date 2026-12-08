@@ -9,6 +9,7 @@ module Print
     included do
       attribute :type, :string
       attribute :name, :string
+      attribute :encoding, :string, default: 'gb18030'
       attribute :dev_imei, :string, index: true
       attribute :dev_vendor, :string
       attribute :dev_tel, :string

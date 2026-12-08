@@ -34,15 +34,18 @@ module Print
       set_raw_array(arr)
       save
     end
+
     def print_base
+      encoding = printer&.encoding || 'gb18030'
+
       if printer&.dev_type_cpcl?
         if printer.dev_spec == '58'
-          BaseCpcl.new(width: 48, height: 40)
+          BaseCpcl.new(width: 48, height: 40, encoding: encoding)
         else
-          BaseCpcl.new
+          BaseCpcl.new(encoding: encoding)
         end
       else
-        BaseEsc.new
+        BaseEsc.new(encoding: encoding)
       end
     end
 
