@@ -88,7 +88,7 @@ class BaseEsc
     data_push *CLEAR
     data_push *TXT_HIGH
     data_push *ALIGN[align]
-    data_push *data.encode('gb18030').bytes
+    data_push *data.encode('utf-8').bytes
     data_push *CTL_LF
   end
 
