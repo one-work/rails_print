@@ -5,7 +5,8 @@ class BaseCpcl
   # 1 英寸 25.4 mm
   # 每毫米为 8点
   # 分辨率为 25.4 * 8 = 203.2 dpi
-  def initialize(width: 72, height: 40)
+  def initialize(width: 72, height: 40, encoding: 'gb18030')
+    @encoding = encoding
     @width = width * 8 # 将毫米换算为 pt
     @height = height * 8 # 打印标签的最大高度点数
     @qty = 1 # 打印标签数量
@@ -21,7 +22,7 @@ class BaseCpcl
       'FORM',
       'PRINT',
       ''
-    ].join("\n").encode!('gb18030')
+    ].join("\n").encode!(@encoding)
   end
 
   def render
