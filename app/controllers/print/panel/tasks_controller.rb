@@ -8,7 +8,7 @@ module Print
     end
 
     def recent
-      @tasks = Task.order(id: :desc).page(params[:page])
+      @tasks = Task.where.not(printer_id: nil).order(id: :desc).page(params[:page])
     end
 
     def todo
