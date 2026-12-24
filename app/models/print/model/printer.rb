@@ -166,9 +166,6 @@ module Print
         pr.text Time.current.to_fs(:human), align: 'center'
         pr.break_line
         pr.dash
-        pr.qrcode 'https://mp.weixin.qq.com/a/~~zXITJEQ23vc~jn5axJtbFCpPYLjxo7Ymug~~', align: 'center'
-        pr.text 'WIFI 配网小程序', align: 'center'
-        pr.dash
         pr.qrcode dev_imei, align: 'center'
         pr.text '扫码绑定', align: 'center'
       end
