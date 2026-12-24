@@ -168,8 +168,9 @@ module Print
         pr.dash
         pr.qrcode 'https://mp.weixin.qq.com/a/~~zXITJEQ23vc~jn5axJtbFCpPYLjxo7Ymug~~', align: 'center'
         pr.text 'WIFI 配网小程序', align: 'center'
+        pr.dash
         pr.qrcode dev_imei, align: 'center'
-        pr.text '扫码绑定'
+        pr.text '扫码绑定', align: 'center'
       end
       task
     end
