@@ -166,8 +166,8 @@ module Print
         pr.text Time.current.to_fs(:human), align: 'center'
         pr.break_line
         pr.dash
-        pr.qrcode dev_imei, align: 'center'
-        pr.text '扫码绑定', align: 'center'
+        pr.qrcode show_url, align: 'center'
+        pr.text '扫码了解详情', align: 'center'
       end
       task
     end
