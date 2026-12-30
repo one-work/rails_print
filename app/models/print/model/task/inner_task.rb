@@ -8,7 +8,6 @@ module Print
       belongs_to :printer
 
       before_create :generate_raw, if: -> { model.present? }
-      before_save :print_img, if: -> { attachment_changes['file'].present? && file.attached? }
       after_save_commit :sync_to_locator, if: :saved_change_to_completed_at?
       after_create_commit :print, if: -> { printer.is_a? MqttPrinter }
     end
@@ -34,15 +33,6 @@ module Print
       bytes = pr.render
       self.set_raw_array(bytes)
       bytes
-    end
-
-    def print_img
-      set_esc do |pr|
-        file.open do |f|
-          data, row, height = BmpUtil.to_bitmap_bytes(f.path)
-          pr.image(data, byteWidth: row, height: height)
-        end
-      end
     end
 
   end

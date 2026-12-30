@@ -29,6 +29,7 @@ Rails.app.routes.draw do
         resources :tasks, only: [:create] do
           collection do
             post :template
+            post :image
           end
         end
       end
