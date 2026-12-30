@@ -7,7 +7,7 @@ module Print
 
       has_one_attached :file, service: :local
 
-      #after_save_commit :print_img!, if: -> { attachment_changes['file'].present? && file.attached? }
+      after_create_commit :print, if: -> { printer.is_a? MqttPrinter }
     end
 
     def print_img!
