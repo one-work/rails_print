@@ -12,3 +12,6 @@ template:
   template: default
   payload:
     a: 1
+image:
+  <<: *default
+  type: Print::ImageTask
