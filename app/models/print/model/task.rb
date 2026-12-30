@@ -57,7 +57,6 @@ module Print
       else
         arr = bytes + [0x1b, 0x6d]
       end
-      logger.debug "\e[35m  ESC content: #{arr}  \e[0m"
 
       self.set_raw_array(arr)
     end
