@@ -1,5 +1,6 @@
 default:
-  organ_id: 1
+  id: 02e81b29-f150-54b9-9a08-ce75944f6889
+  type: Print::MqttPrinter
   dev_imei: MyString
   dev_type: MyString
   dev_vendor: MyString
