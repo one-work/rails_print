@@ -1,5 +1,4 @@
 default:
-  organ_id: 1
   dev_imei: MyString
   dev_type: MyString
   dev_vendor: MyString
