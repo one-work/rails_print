@@ -21,6 +21,10 @@ module Print
 
     def image
       @task = @printer.image_tasks.build(image_params)
+      @task.set_esc do |pr|
+        data, row, height = BmpUtil.to_bitmap_bytes(params[:file].path)
+        pr.image(data, byteWidth: row, height: height)
+      end
       @task.save
 
       render json: { task_id: @task.id }

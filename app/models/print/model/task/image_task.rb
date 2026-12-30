@@ -7,7 +7,7 @@ module Print
 
       has_one_attached :file, service: :local
 
-      after_save_commit :print_img!, if: -> { attachment_changes['file'].present? && file.attached? }
+      #after_save_commit :print_img!, if: -> { attachment_changes['file'].present? && file.attached? }
     end
 
     def print_img!
