@@ -7,7 +7,7 @@ module Print
 
       has_one_attached :file, service: :local
 
-      before_save :print_img, if: -> { attachment_changes['file'].present? && file.attached? }
+      after_save :print_img, if: -> { attachment_changes['file'].present? && file.attached? }
     end
 
     def print_img
