@@ -3,3 +3,5 @@ print/api/tasks:
     task_id: 任务 ID
   template:
     task_id: 任务 ID
+  image:
+    task_id: 任务 ID
