@@ -7,10 +7,10 @@ module Print
 
       has_one_attached :file, service: :local
 
-      after_save_commit :print_img, if: -> { attachment_changes['file'].present? && file.attached? }
+      after_save_commit :print_img!, if: -> { attachment_changes['file'].present? && file.attached? }
     end
 
-    def print_img
+    def print_img!
       set_esc! do |pr|
         file.open do |f|
           data, row, height = BmpUtil.to_bitmap_bytes(f.path)
