@@ -39,6 +39,22 @@
         <%= svg_tag 'forward-step', class: 'icon is-medium text-primary' %>
         <span class="size-7 mt-1">取消步进</span>
       </button>
+      <button
+        data-action="click->bridge-bluetooth#printData"
+        data-content="1f,2d,4d,01,01"
+        class="cell has-column-centered"
+      >
+        <%= svg_tag 'print', class: 'icon is-medium text-primary' %>
+        <span class="size-7 mt-1">切换为 CPCL</span>
+      </button>
+      <button
+        data-action="click->bridge-bluetooth#printData"
+        data-content="1f,2d,4d,01,02"
+        class="cell has-column-centered"
+      >
+        <%= svg_tag 'print', class: 'icon is-medium text-primary' %>
+        <span class="size-7 mt-1">切换为 ESC</span>
+      </button>
     </div>
   </div>
 </div>
