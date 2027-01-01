@@ -1,0 +1,4 @@
+<div>
+  <dt><%= Print::Task.human_attribute_name(:file) %></dt>
+  <dd><%= image_tag @task.file, class: 'image is-64x64' if @task.file.attached? %></dd>
+</div>

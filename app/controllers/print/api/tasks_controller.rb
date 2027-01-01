@@ -19,9 +19,24 @@ module Print
       render json: { task_id: @task.id }
     end
 
+    def image
+      @task = @printer.image_tasks.build(image_params)
+      @task.set_esc do |pr|
+        data, row, height = BmpUtil.to_bitmap_bytes(params[:file].path)
+        pr.image(data, byteWidth: row, height: height)
+      end
+      @task.save
+
+      render json: { task_id: @task.id }
+    end
+
     private
     def set_printer
       @printer = MqttPrinter.find(params[:printer_id])
+    end
+
+    def image_params
+      params.permit(:file)
     end
 
     def task_params

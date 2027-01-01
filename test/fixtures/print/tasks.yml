@@ -1,6 +1,6 @@
 default: &default
+  printer_id: 02e81b29-f150-54b9-9a08-ce75944f6889
   uid: MyString # 任务唯一标识，用于对接业务系统
-  imei: MyString
   print_at: 2026-01-02 19:25:32 # 定时打印时间，未传值则立即打印
 create:
   <<: *default
@@ -12,3 +12,6 @@ template:
   template: default
   payload:
     a: 1
+image:
+  <<: *default
+  type: Print::ImageTask
