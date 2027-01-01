@@ -18,7 +18,8 @@ module Print
         printer = BluetoothPrinter.find_or_create_by(name: name, bluetooth_addr: addr)
         printer.save
       else
-        printer = MqttPrinter.find_by(dev_imei: params[:result])
+        result = Rails.app.routes.recognize_path(params[:result])
+        printer = MqttPrinter.find result[:id]
       end
 
       printer.printer_aims.find_or_initialize_by(aim: 'demo', **default_form_params)
