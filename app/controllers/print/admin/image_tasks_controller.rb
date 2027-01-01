@@ -3,6 +3,16 @@ module Print
     before_action :set_printer
     before_action :set_new_image_task, only: [:new, :create]
 
+    def create
+      @image_task.set_esc do |pr|
+        @image_task.file.open do |f|
+          data, row, height = BmpUtil.to_bitmap_bytes(f.path)
+          pr.image(data, byteWidth: row, height: height)
+        end
+      end
+      @image_task.save
+    end
+
     private
     def set_printer
       @printer = Printer.find params[:printer_id]
