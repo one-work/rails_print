@@ -2,6 +2,7 @@ default:
   print/admin/home: all
   print/admin/printers: all
   print/admin/tasks: all
+  print/admin/image_tasks: all
   print/admin/templates: all
   print/admin/template_lines: all
   print/admin/template_defaults: all
