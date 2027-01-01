@@ -112,6 +112,7 @@ Rails.app.routes.draw do
       end
       resources :printers, only: [] do
         resources :tasks
+        resources :image_tasks, only: [:new, :create]
       end
       resources :mqtt_printers do
         collection do
